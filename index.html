@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Ashish Kumar Singh — Aerospace Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+:root{
+  --bg:#f5f3ef;
+  --bg2:#edeae4;
+  --surface:#ffffff;
+  --border:#d8d3cb;
+  --border2:#c8c2b8;
+  --text:#1a1a1a;
+  --muted:#6b6560;
+  --dim:#9b9590;
+  --accent:#1a5f7a;      /* teal blue — nav, headings */
+  --accent2:#c0392b;     /* warm red — used sparingly */
+  --accent3:#2d6a4f;     /* forest green */
+  --gold:#b5722a;        /* amber — KPI highlights */
+  --white:#ffffff;
+  --ff-d:'Syne',sans-serif;
+  --ff-m:'JetBrains Mono',monospace;
+  --ff-b:'DM Sans',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--ff-b);font-weight:300;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--border2)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;height:60px;border-bottom:1px solid transparent;transition:all .4s}
+nav.scrolled{background:rgba(245,243,239,.96);backdrop-filter:blur(20px);border-bottom-color:var(--border)}
+.nav-brand{font-family:var(--ff-m);font-size:.75rem;color:var(--accent);letter-spacing:.12em;text-decoration:none;font-weight:400}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-family:var(--ff-m);font-size:.65rem;color:var(--muted);text-decoration:none;letter-spacing:.16em;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--accent)}
+.nav-admin{font-family:var(--ff-m);font-size:.62rem;color:var(--accent);background:transparent;border:1px solid var(--accent);padding:.3rem .85rem;cursor:pointer;letter-spacing:.1em;transition:all .2s}
+.nav-admin:hover{background:var(--accent);color:var(--white)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{width:20px;height:1.5px;background:var(--muted);display:block;transition:all .3s}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 5vw;position:relative;background:linear-gradient(160deg,var(--bg) 60%,rgba(26,95,122,.06) 100%)}
+.hero-eyebrow{font-family:var(--ff-m);font-size:.68rem;color:var(--accent);letter-spacing:.25em;text-transform:uppercase;margin-bottom:2rem;opacity:0;animation:fadeUp .7s .2s forwards;display:flex;align-items:center;gap:.75rem}
+.hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--accent)}
+.hero-name{font-family:var(--ff-d);font-weight:800;font-size:clamp(3.5rem,9vw,8.5rem);line-height:.88;letter-spacing:-.04em;color:var(--text);opacity:0;animation:fadeUp .9s .35s forwards;margin-bottom:2.5rem}
+.hero-name .colored{color:var(--accent)}
+.hero-divider{width:60px;height:3px;background:var(--accent2);margin-bottom:2rem;opacity:0;animation:fadeUp .8s .5s forwards}
+.hero-meta{display:flex;align-items:flex-start;gap:4rem;flex-wrap:wrap;opacity:0;animation:fadeUp .9s .55s forwards;padding-top:2rem;border-top:1px solid var(--border)}
+.meta-lbl{font-family:var(--ff-m);font-size:.6rem;color:var(--accent);letter-spacing:.2em;text-transform:uppercase;margin-bottom:.75rem}
+.meta-txt{font-size:.975rem;line-height:1.8;color:var(--muted)}
+.hero-btns{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.25rem;opacity:0;animation:fadeUp .9s .7s forwards}
+.btn{font-family:var(--ff-m);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:.75rem 1.6rem;border:1.5px solid;cursor:pointer;transition:all .25s;display:inline-block}
+.btn-p{background:var(--accent);color:var(--white);border-color:var(--accent)}.btn-p:hover{background:transparent;color:var(--accent)}
+.btn-g{background:transparent;color:var(--muted);border-color:var(--border2)}.btn-g:hover{color:var(--accent);border-color:var(--accent)}
+.btn-r{background:transparent;color:var(--accent2);border-color:var(--accent2)}.btn-r:hover{background:var(--accent2);color:var(--white)}
+
+/* SECTIONS */
+.section{padding:7rem 5vw}
+.section-alt{background:var(--bg2)}
+.section-white{background:var(--white)}
+.sec-hd{display:flex;align-items:center;gap:1.5rem;margin-bottom:4rem}
+.sec-num{font-family:var(--ff-m);font-size:.58rem;color:var(--accent2);letter-spacing:.2em}
+.sec-title{font-family:var(--ff-d);font-weight:700;font-size:clamp(1.6rem,3.5vw,2.8rem);letter-spacing:-.025em;color:var(--text)}
+.sec-rule{flex:1;height:1px;background:var(--border)}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:6rem;align-items:start}
+.about-text p{font-size:.975rem;line-height:1.9;color:var(--muted);margin-bottom:1.25rem}
+.about-text strong{color:var(--text);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem}
+.chip{display:flex;align-items:center;gap:.5rem;font-family:var(--ff-m);font-size:.62rem;color:var(--muted);border:1px solid var(--border);padding:.45rem .9rem;text-decoration:none;letter-spacing:.06em;transition:all .2s;background:var(--white)}
+.chip:hover{color:var(--accent);border-color:var(--accent);background:rgba(26,95,122,.04)}
+.chip i{font-size:.75rem;color:var(--accent)}
+.facts{}
+.fact{display:flex;justify-content:space-between;align-items:baseline;padding:1rem 0;border-bottom:1px solid var(--border)}
+.fact:first-child{border-top:1px solid var(--border)}
+.fact-l{font-family:var(--ff-m);font-size:.6rem;color:var(--dim);letter-spacing:.15em;text-transform:uppercase}
+.fact-r{font-size:.925rem;color:var(--text);text-align:right;max-width:58%;font-weight:400}
+.fact-r.hi{color:var(--accent);font-family:var(--ff-m);font-size:.8rem}
+
+/* PROJECTS */
+.proj-list{}
+.proj-row{display:grid;grid-template-columns:72px 1fr 28px;gap:2rem;align-items:start;padding:2rem 1.5rem;border:1px solid transparent;border-bottom-color:var(--border);cursor:pointer;transition:all .25s;margin:0 -1.5rem}
+.proj-row:first-child{border-top-color:var(--border)}
+.proj-row:hover{background:var(--white);border-color:var(--border);box-shadow:0 2px 20px rgba(0,0,0,.06)}
+.proj-row:hover .proj-title{color:var(--accent)}
+.proj-row:hover .parr{color:var(--accent);transform:translateX(4px)}
+.pnum{font-family:var(--ff-m);font-size:.6rem;color:var(--accent2);letter-spacing:.15em;padding-top:.25rem;font-weight:400}
+.proj-title{font-family:var(--ff-d);font-weight:700;font-size:1.1rem;color:var(--text);margin-bottom:.4rem;letter-spacing:-.01em;transition:color .2s}
+.proj-desc{font-size:.875rem;color:var(--muted);line-height:1.6;margin-bottom:.75rem}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.tag{font-family:var(--ff-m);font-size:.56rem;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(26,95,122,.25);padding:.18rem .55rem;background:rgba(26,95,122,.05)}
+.parr{color:var(--dim);font-family:var(--ff-m);font-size:.8rem;padding-top:.25rem;transition:all .2s}
+.add-card{border:1.5px dashed var(--border);padding:2rem;text-align:center;cursor:pointer;transition:all .2s;margin-top:2rem;display:none;background:var(--white)}
+.add-card:hover{border-color:var(--accent)}
+.add-card span{font-family:var(--ff-m);font-size:.65rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+.add-card:hover span{color:var(--accent)}
+
+/* MODAL */
+.modal-ov{position:fixed;inset:0;z-index:2000;background:rgba(26,20,15,.7);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;padding:1.5rem}
+.modal-ov.active{opacity:1;pointer-events:all}
+.modal{background:var(--white);border:1px solid var(--border);max-width:700px;width:100%;max-height:88vh;overflow-y:auto;padding:3rem;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.15)}
+.modal-x{position:absolute;top:1.25rem;right:1.25rem;background:none;border:none;color:var(--dim);cursor:pointer;font-family:var(--ff-m);font-size:.72rem;letter-spacing:.05em;transition:color .2s}
+.modal-x:hover{color:var(--accent2)}
+.m-num{font-family:var(--ff-m);font-size:.6rem;color:var(--accent2);letter-spacing:.2em;margin-bottom:.6rem}
+.m-title{font-family:var(--ff-d);font-weight:800;font-size:1.6rem;color:var(--text);letter-spacing:-.02em;margin-bottom:1.5rem;line-height:1.1}
+.m-kpis{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.75rem}
+.m-kpi{font-family:var(--ff-m);font-size:.65rem;color:var(--gold);border:1px solid rgba(181,114,42,.3);padding:.25rem .8rem;letter-spacing:.06em;background:rgba(181,114,42,.06)}
+.m-sec{margin-bottom:1.75rem}
+.m-sec-t{font-family:var(--ff-m);font-size:.6rem;color:var(--accent);letter-spacing:.2em;text-transform:uppercase;margin-bottom:.75rem;padding-bottom:.5rem;border-bottom:1px solid var(--border)}
+.m-list{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.m-list li{font-size:.9rem;color:var(--muted);line-height:1.7;padding-left:1.25rem;position:relative}
+.m-list li::before{content:'→';position:absolute;left:0;color:var(--accent);font-size:.75rem}
+
+/* EXPERIENCE */
+.exp-row{display:grid;grid-template-columns:160px 1fr;gap:3rem;padding:2rem 0;border-bottom:1px solid var(--border)}
+.exp-row:first-child{border-top:1px solid var(--border)}
+.exp-date{font-family:var(--ff-m);font-size:.6rem;color:var(--muted);letter-spacing:.08em;line-height:1.7;padding-top:.25rem}
+.exp-loc{display:block;margin-top:.3rem;color:var(--dim);font-size:.57rem}
+.exp-co{font-family:var(--ff-d);font-weight:700;font-size:1.05rem;color:var(--text);margin-bottom:.25rem}
+.exp-role{font-family:var(--ff-m);font-size:.6rem;color:var(--accent);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.9rem}
+.exp-ul{list-style:none}
+.exp-ul li{font-size:.875rem;color:var(--muted);line-height:1.65;padding-left:1.1rem;margin-bottom:.35rem;position:relative}
+.exp-ul li::before{content:'—';position:absolute;left:0;color:var(--border2)}
+
+/* SKILLS */
+.sk-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:3rem}
+.sk-t{font-family:var(--ff-m);font-size:.6rem;color:var(--accent);letter-spacing:.18em;text-transform:uppercase;margin-bottom:1.25rem;padding-bottom:.75rem;border-bottom:2px solid var(--accent)}
+.sk-e{font-size:.875rem;color:var(--muted);margin-bottom:.55rem;padding-left:.6rem;border-left:2px solid var(--border)}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1px;background:var(--border);margin-top:3.5rem}
+.cert-i{background:var(--bg);padding:1rem 1.4rem;font-family:var(--ff-m);font-size:.63rem;color:var(--muted);letter-spacing:.05em;transition:background .2s}
+.cert-i:hover{background:rgba(26,95,122,.06);color:var(--accent)}
+
+/* BLOG */
+.blog-row{display:grid;grid-template-columns:120px 1fr 28px;gap:2.5rem;align-items:start;padding:2rem 1.5rem;border:1px solid transparent;border-bottom-color:var(--border);cursor:pointer;transition:all .25s;margin:0 -1.5rem}
+.blog-row:first-child{border-top-color:var(--border)}
+.blog-row:hover{background:var(--white);border-color:var(--border);box-shadow:0 2px 20px rgba(0,0,0,.06)}
+.blog-row:hover .blog-title{color:var(--accent)}
+.blog-row:hover .barr{color:var(--accent);transform:translateX(4px)}
+.blog-date{font-family:var(--ff-m);font-size:.6rem;color:var(--dim);letter-spacing:.1em;padding-top:.25rem;line-height:1.7}
+.blog-title{font-family:var(--ff-d);font-weight:700;font-size:1.05rem;color:var(--text);margin-bottom:.4rem;letter-spacing:-.01em;transition:color .2s}
+.blog-exc{font-size:.875rem;color:var(--muted);line-height:1.6}
+.barr{color:var(--dim);font-family:var(--ff-m);font-size:.8rem;padding-top:.25rem;transition:all .2s}
+.blog-empty{padding:4rem 0;text-align:center;font-family:var(--ff-m);font-size:.68rem;color:var(--dim);letter-spacing:.15em;text-transform:uppercase}
+
+/* CONTACT */
+.contact-big{font-family:var(--ff-d);font-weight:800;font-size:clamp(3rem,8vw,7rem);letter-spacing:-.04em;color:var(--text);line-height:.9;margin-bottom:1.5rem}
+.contact-big .colored{color:var(--accent)}
+.contact-sub{font-size:.975rem;color:var(--muted);line-height:1.8;margin-bottom:2rem;max-width:500px}
+.c-rows{margin-top:3rem}
+.c-row{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 1.25rem;border:1px solid transparent;border-bottom-color:var(--border);text-decoration:none;transition:all .2s;margin:0 -1.25rem}
+.c-row:first-child{border-top-color:var(--border)}
+.c-row:hover{background:var(--white);border-color:var(--border);box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.c-row-l{display:flex;align-items:center;gap:1rem}
+.c-icon{width:34px;height:34px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:.8rem;background:rgba(26,95,122,.06)}
+.c-lbl{font-family:var(--ff-m);font-size:.58rem;color:var(--dim);letter-spacing:.15em;text-transform:uppercase;display:block;margin-bottom:.15rem}
+.c-val{font-size:.9rem;color:var(--text);font-weight:400}
+a.c-row:hover .c-val{color:var(--accent)}
+.c-arr{color:var(--dim);font-family:var(--ff-m);font-size:.75rem;transition:all .2s}
+a.c-row:hover .c-arr{transform:translateX(4px);color:var(--accent)}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:1.5rem 5vw;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem;background:var(--bg2)}
+.f-copy{font-family:var(--ff-m);font-size:.6rem;color:var(--dim);letter-spacing:.08em}
+.f-avail{display:flex;align-items:center;gap:.5rem;font-family:var(--ff-m);font-size:.6rem;color:var(--accent3);letter-spacing:.08em}
+.avail-dot{width:6px;height:6px;border-radius:50%;background:var(--accent3);animation:pulse 2.5s infinite}
+
+/* ADMIN */
+.admin-ov{position:fixed;inset:0;z-index:3000;background:rgba(26,20,15,.85);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:1rem}
+.admin-ov.active{display:flex}
+.admin-panel{background:var(--white);border:1px solid var(--border);width:100%;max-width:660px;max-height:92vh;overflow-y:auto;padding:2.5rem;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.a-hd{font-family:var(--ff-m);font-size:.68rem;color:var(--accent);letter-spacing:.18em;text-transform:uppercase;margin-bottom:2rem;padding-bottom:.75rem;border-bottom:2px solid var(--accent)}
+.a-tabs{display:flex;gap:0;margin-bottom:2rem;border:1px solid var(--border)}
+.a-tab{flex:1;font-family:var(--ff-m);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;padding:.65rem;background:none;border:none;color:var(--muted);cursor:pointer;transition:all .2s}
+.a-tab.active{background:var(--accent);color:var(--white)}
+.a-form{display:flex;flex-direction:column;gap:.9rem}
+.a-form label{font-family:var(--ff-m);font-size:.6rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:.3rem}
+.a-form input,.a-form textarea{background:var(--bg);border:1px solid var(--border);color:var(--text);padding:.7rem 1rem;font-family:var(--ff-m);font-size:.75rem;outline:none;transition:border .2s;width:100%}
+.a-form input:focus,.a-form textarea:focus{border-color:var(--accent)}
+.a-form textarea{min-height:110px;resize:vertical;font-family:var(--ff-b);font-size:.875rem;line-height:1.7}
+.a-sub{font-family:var(--ff-m);font-size:.62rem;color:var(--accent);letter-spacing:.12em;text-transform:uppercase;margin:1.5rem 0 .75rem;padding-bottom:.4rem;border-bottom:1px solid var(--border)}
+.a-item{display:flex;justify-content:space-between;align-items:center;padding:.6rem 0;border-bottom:1px solid var(--border)}
+.a-item-t{font-size:.85rem;color:var(--text)}
+.a-del{background:none;border:none;color:var(--dim);cursor:pointer;font-family:var(--ff-m);font-size:.6rem;letter-spacing:.05em;transition:color .2s}
+.a-del:hover{color:var(--accent2)}
+.a-close{position:absolute;top:1.25rem;right:1.25rem;background:none;border:none;color:var(--muted);cursor:pointer;font-family:var(--ff-m);font-size:.7rem;transition:color .2s}
+.a-close:hover{color:var(--accent2)}
+.login-box{display:flex;flex-direction:column;gap:.9rem;max-width:300px;margin:0 auto}
+.login-box h3{font-family:var(--ff-m);font-size:.68rem;color:var(--accent);letter-spacing:.2em;text-transform:uppercase;text-align:center;margin-bottom:.5rem}
+.login-err{font-family:var(--ff-m);font-size:.6rem;color:var(--accent2);letter-spacing:.05em;display:none}
+.hint{font-family:var(--ff-m);font-size:.57rem;color:var(--dim);letter-spacing:.06em;margin-top:.3rem}
+.b-reader{font-size:.95rem;line-height:1.9;color:var(--muted);margin-top:1.5rem}
+.b-reader p{margin-bottom:1.1rem}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s,transform .65s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:960px){.about-grid{grid-template-columns:1fr;gap:3rem}.sk-cols{grid-template-columns:1fr 1fr;gap:2rem}}
+@media(max-width:720px){.nav-links{display:none}.nav-links.open{display:flex;flex-direction:column;position:fixed;top:60px;left:0;right:0;background:var(--bg);padding:2rem 5vw;border-bottom:1px solid var(--border);gap:1.5rem;z-index:999}.hamburger{display:flex}.proj-row{grid-template-columns:1fr 28px;gap:1rem}.pnum{display:none}.exp-row{grid-template-columns:1fr;gap:.5rem}.blog-row{grid-template-columns:1fr 28px;gap:1rem}.blog-date{display:none}}
+@media(max-width:480px){.sk-cols{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="#hero" class="nav-brand">AKS // AEROSPACE</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-admin" onclick="openAdmin()">Admin ↗</button>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+</nav>
+
+<header id="hero">
+  <div class="hero-eyebrow">Aerospace Engineer · Chandigarh University · 2025</div>
+  <h1 class="hero-name">Ashish<br><span class="colored">Kumar Singh</span></h1>
+  <div class="hero-divider"></div>
+  <div class="hero-meta">
+    <div style="max-width:340px">
+      <div class="meta-lbl">Specialisation</div>
+      <div class="meta-txt">CFD · UAV Design · Propulsion Systems · Orbital Mechanics · Aircraft Maintenance</div>
+    </div>
+    <div style="max-width:380px">
+      <div class="meta-lbl">Background</div>
+      <div class="meta-txt">6 internships across India's aerospace and manufacturing sectors. Projects ranging from pulsejet engines to satellite simulations.</div>
+    </div>
+  </div>
+  <div class="hero-btns">
+    <a href="#projects" class="btn btn-p">View Projects</a>
+    <a href="#contact" class="btn btn-g">Contact</a>
+    <a href="Ashish_Portfolio_Final.pdf" download class="btn btn-r">Download CV</a>
+  </div>
+</header>
+
+<section class="section section-alt" id="about">
+  <div class="sec-hd reveal"><span class="sec-num">01</span><h2 class="sec-title">About</h2><div class="sec-rule"></div></div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I'm an <strong>Aerospace Engineering graduate</strong> from Chandigarh University (2025), based in Haridwar, Uttarakhand, India. My work spans computational fluid dynamics, UAV design and fabrication, propulsion engineering, aircraft maintenance, and orbital simulation.</p>
+      <p>I've completed <strong>6 internships</strong> across India's aerospace and manufacturing sectors — including TATA Advanced Systems Limited, AI Engineering Services Ltd (AIESL), and Brahmastra Aerospace Systems.</p>
+      <p>My projects range from fabricating a <strong>dual-fuel pulsejet engine</strong> in SS304 stainless steel, to designing an adjustable-wing UAV with a 22% lift-to-drag improvement, to validating an emergency aerostat recovery device at <strong>IIT Bombay</strong>.</p>
+      <p>Actively seeking <strong>graduate research programs and industry roles</strong> in aerodynamics, propulsion, UAV systems, and orbital mechanics.</p>
+      <div class="chips">
+        <a href="mailto:ashishk78787@gmail.com" class="chip"><i class="fas fa-envelope"></i>ashishk78787@gmail.com</a>
+        <a href="tel:+918218655161" class="chip"><i class="fas fa-phone"></i>+91 82186-55161</a>
+        <a href="https://linkedin.com/in/ashish-kumar-singh-12a7b6230" target="_blank" class="chip"><i class="fab fa-linkedin"></i>LinkedIn</a>
+      </div>
+    </div>
+    <div class="facts reveal">
+      <div class="fact"><span class="fact-l">Degree</span><span class="fact-r">B.E. Aerospace Engineering</span></div>
+      <div class="fact"><span class="fact-l">University</span><span class="fact-r">Chandigarh University, Punjab</span></div>
+      <div class="fact"><span class="fact-l">Graduated</span><span class="fact-r">2025</span></div>
+      <div class="fact"><span class="fact-l">Location</span><span class="fact-r">Haridwar, Uttarakhand, India</span></div>
+      <div class="fact"><span class="fact-l">Internships</span><span class="fact-r hi">6 completed</span></div>
+      <div class="fact"><span class="fact-l">Projects</span><span class="fact-r hi">5 major</span></div>
+      <div class="fact"><span class="fact-l">Certifications</span><span class="fact-r hi">10</span></div>
+      <div class="fact"><span class="fact-l">Status</span><span class="fact-r" style="color:var(--accent3);font-weight:500">Open to opportunities</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-white" id="projects">
+  <div class="sec-hd reveal"><span class="sec-num">02</span><h2 class="sec-title">Projects</h2><div class="sec-rule"></div></div>
+  <div class="proj-list reveal" id="projList"></div>
+  <div class="add-card reveal" id="addCard" onclick="openAdmin()"><span>+ Add New Project via Admin Panel</span></div>
+</section>
+
+<section class="section section-alt" id="experience">
+  <div class="sec-hd reveal"><span class="sec-num">03</span><h2 class="sec-title">Experience</h2><div class="sec-rule"></div></div>
+  <div id="expList" class="reveal"></div>
+</section>
+
+<section class="section section-white" id="skills">
+  <div class="sec-hd reveal"><span class="sec-num">04</span><h2 class="sec-title">Skills</h2><div class="sec-rule"></div></div>
+  <div class="sk-cols reveal">
+    <div><div class="sk-t">Design & Modelling</div><div class="sk-e">CATIA V5</div><div class="sk-e">SolidWorks</div><div class="sk-e">AutoCAD</div><div class="sk-e">Autodesk Fusion 360</div><div class="sk-e">Blender 4.0</div></div>
+    <div><div class="sk-t">Simulation & Analysis</div><div class="sk-e">ANSYS Fluent (CFD)</div><div class="sk-e">MATLAB</div><div class="sk-e">STK Systems Tool Kit</div><div class="sk-e">Finite Element Method</div><div class="sk-e">GD&amp;T</div></div>
+    <div><div class="sk-t">Aerospace Domains</div><div class="sk-e">Aerodynamics</div><div class="sk-e">Aircraft Maintenance</div><div class="sk-e">UAV Systems Design</div><div class="sk-e">Orbital Mechanics</div><div class="sk-e">Structural Analysis</div><div class="sk-e">TPM / OEE / Lean</div></div>
+    <div><div class="sk-t">Programming & Tools</div><div class="sk-e">Python</div><div class="sk-e">ESP32 / Arduino</div><div class="sk-e">Telemetry Integration</div><div class="sk-e">Microsoft Excel</div></div>
+  </div>
+  <div class="cert-grid reveal">
+    <div class="cert-i">CATIA V5 Certification</div><div class="cert-i">Introduction to GD&amp;T</div>
+    <div class="cert-i">STK for Aerospace Systems</div><div class="cert-i">FEM — Univ. of Michigan (Coursera)</div>
+    <div class="cert-i">Fusion 360 Essential Training</div><div class="cert-i">Space Orbital Mechanics — CU</div>
+    <div class="cert-i">Drone Designing — Brahmastra</div><div class="cert-i">Python Programming</div>
+    <div class="cert-i">Blender 4.0 Essential Training</div><div class="cert-i">Excel Essential Training (M365)</div>
+  </div>
+</section>
+
+<section class="section section-alt" id="blog">
+  <div class="sec-hd reveal"><span class="sec-num">05</span><h2 class="sec-title">Blog</h2><div class="sec-rule"></div></div>
+  <div id="blogList" class="reveal"></div>
+</section>
+
+<section class="section section-white" id="contact">
+  <div class="reveal">
+    <div class="contact-big">Get in<br><span class="colored">Touch</span></div>
+    <p class="contact-sub">Open to graduate research programs, industry roles in aerospace engineering, and collaborative projects in aerodynamics, UAV systems, propulsion, and orbital mechanics.</p>
+    <a href="mailto:ashishk78787@gmail.com" class="btn btn-p">Send Email →</a>
+    <div class="c-rows">
+      <a href="mailto:ashishk78787@gmail.com" class="c-row"><div class="c-row-l"><div class="c-icon"><i class="fas fa-envelope"></i></div><div><span class="c-lbl">Email</span><span class="c-val">ashishk78787@gmail.com</span></div></div><span class="c-arr">→</span></a>
+      <a href="tel:+918218655161" class="c-row"><div class="c-row-l"><div class="c-icon"><i class="fas fa-phone"></i></div><div><span class="c-lbl">Phone</span><span class="c-val">+91 82186-55161</span></div></div><span class="c-arr">→</span></a>
+      <a href="https://linkedin.com/in/ashish-kumar-singh-12a7b6230" target="_blank" class="c-row"><div class="c-row-l"><div class="c-icon"><i class="fab fa-linkedin"></i></div><div><span class="c-lbl">LinkedIn</span><span class="c-val">ashish-kumar-singh-12a7b6230</span></div></div><span class="c-arr">→</span></a>
+      <div class="c-row" style="cursor:default"><div class="c-row-l"><div class="c-icon"><i class="fas fa-map-marker-alt"></i></div><div><span class="c-lbl">Location</span><span class="c-val">Haridwar, Uttarakhand, India</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="f-copy">© 2025 Ashish Kumar Singh — Aerospace Engineer</span>
+  <span class="f-avail"><span class="avail-dot"></span>Available for opportunities</span>
+</footer>
+
+<!-- MODALS -->
+<div class="modal-ov" id="projMod" onclick="closeMod('projMod',event)">
+  <div class="modal"><button class="modal-x" onclick="closeModBtn('projMod')">close ✕</button><div id="projModContent"></div></div>
+</div>
+<div class="modal-ov" id="blogMod" onclick="closeMod('blogMod',event)">
+  <div class="modal"><button class="modal-x" onclick="closeModBtn('blogMod')">close ✕</button><div id="blogModContent"></div></div>
+</div>
+
+<!-- ADMIN -->
+<div class="admin-ov" id="adminOv">
+  <div class="admin-panel">
+    <button class="a-close" onclick="closeAdmin()">close ✕</button>
+    <div id="aLogin">
+      <div class="a-hd">Admin — Content Manager</div>
+      <div class="login-box">
+        <h3>Enter Password</h3>
+        <div><input type="password" id="aPass" placeholder="Password…" onkeydown="if(event.key==='Enter')checkPass()"/><div class="hint">Default: ashish2025</div></div>
+        <div class="login-err" id="loginErr">Incorrect password. Try again.</div>
+        <button class="btn btn-p" onclick="checkPass()" style="width:100%;text-align:center">Login →</button>
+      </div>
+    </div>
+    <div id="aContent" style="display:none">
+      <div class="a-hd">Admin — Content Manager</div>
+      <div class="a-tabs">
+        <button class="a-tab active" onclick="switchTab('blog',this)">Blog Posts</button>
+        <button class="a-tab" onclick="switchTab('proj',this)">Projects</button>
+      </div>
+      <div id="tab-blog">
+        <div class="a-form">
+          <div><label>Post Title</label><input id="bTitle" type="text" placeholder="e.g. My experience with CFD analysis"/></div>
+          <div><label>Short Excerpt (shown in listing)</label><input id="bExcerpt" type="text" placeholder="One sentence summary…"/></div>
+          <div><label>Full Content (blank line = new paragraph)</label><textarea id="bContent" placeholder="Write your blog post here…"></textarea></div>
+          <button class="btn btn-p" onclick="addBlog()">Publish Post →</button>
+        </div>
+        <div class="a-sub">Existing Posts</div><div id="aBlogList"></div>
+      </div>
+      <div id="tab-proj" style="display:none">
+        <div class="a-form">
+          <div><label>Project Title</label><input id="pTitle" type="text" placeholder="e.g. Winglet Optimisation Study"/></div>
+          <div><label>Period</label><input id="pPeriod" type="text" placeholder="e.g. Jan 2024 – May 2024"/></div>
+          <div><label>Short Description (shown in list)</label><input id="pDesc" type="text" placeholder="One-line summary…"/></div>
+          <div><label>What? — Goals &nbsp;<small style="color:var(--dim);font-size:.55rem">(separate with | )</small></label><input id="pWhat" type="text" placeholder="Goal 1|Goal 2"/></div>
+          <div><label>How? — Method &nbsp;<small style="color:var(--dim);font-size:.55rem">(separate with | )</small></label><input id="pHow" type="text" placeholder="Step 1|Step 2"/></div>
+          <div><label>Results &nbsp;<small style="color:var(--dim);font-size:.55rem">(separate with | )</small></label><input id="pResults" type="text" placeholder="12% improvement|Validated at IIT…"/></div>
+          <div><label>Tags &nbsp;<small style="color:var(--dim);font-size:.55rem">(comma separated)</small></label><input id="pTags" type="text" placeholder="ANSYS, SolidWorks, CFD"/></div>
+          <div><label>Key Results / KPIs &nbsp;<small style="color:var(--dim);font-size:.55rem">(comma separated)</small></label><input id="pKPIs" type="text" placeholder="12% fuel efficiency, 8% drag reduction"/></div>
+          <div><label>External Link (optional)</label><input id="pLink" type="text" placeholder="https://github.com/…"/></div>
+          <button class="btn btn-p" onclick="addProject()">Add Project →</button>
+        </div>
+        <div class="a-sub">All Projects</div><div id="aProjList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const PASS='ashish2025';
+const DP=[
+  {id:'p1',num:'P-01',title:'Pulsejet Engine with Dual Fuel System',period:'Feb 2024 – Jun 2024',desc:'Designed & fabricated a valveless pulsejet engine running on kerosene & LPG. Achieved 12% fuel efficiency gain and 18% vibration reduction.',tags:['Propulsion','SolidWorks','SS304 Steel'],kpis:['12% Fuel Efficiency','18% Vibration Reduction'],what:['Design and manufacture a valveless pulsejet engine with a dual-fuel system.','Evaluate thrust efficiency across liquid (kerosene) and gaseous (LPG) fuels.'],how:['Modeled a U-shaped acoustic combustion chamber in SolidWorks.','Fabricated using high-temperature SS304 stainless steel.','Integrated a custom 3-way ball valve fuel selector and spark plug ignition.'],results:['Achieved a 12% improvement in fuel efficiency during live fire testing.','Reduced engine vibration by 18% through optimized combustion chamber geometry.'],link:'',custom:false},
+  {id:'p2',num:'P-02',title:'Emergency Rapid Deflation Device (ERDD)',period:'Mar 2023 – May 2023',desc:'Automated aerostat payload recovery system. Validated in live field trials at IIT Bombay.',tags:['Arduino','Aerostat','Fusion 360'],kpis:['IIT Bombay Validated','830g Payload','1.625 m³ Envelope'],what:['Develop an automated payload recovery mechanism for tethered aerostats.','Prevent fly-aways during unexpected tether breakage.'],how:['Modeled a 1.625 m³ LDPE pillow-shaped envelope in Autodesk Fusion 360.','Designed a redundant trigger circuit using Arduino Uno, load cell, and HC-05 Bluetooth.','Installed servo-actuated release valves on an 830g payload.'],results:['Successfully validated during live field trials at IIT Bombay.','Demonstrated automated tension-loss detection and controlled helium deflation.'],link:'',custom:false},
+  {id:'p3',num:'P-03',title:'Adjustable-Wing UAV for AoA Control',period:'Feb 2023 – Jun 2023',desc:'RC UAV with geometrically twisting wing. Achieved 22% L/D ratio improvement validated by CFD.',tags:['UAV Design','ANSYS Fluent','BLDC Motors'],kpis:['22% L/D Improvement','80cm Wingspan','CFD Validated'],what:['Design and fabricate a lightweight remote-controlled UAV.','Enable real-time Angle of Attack (AoA) adjustment independently of pitch angle.'],how:['Engineered a servo and connecting-rod mechanism inside the fuselage.','Modeled the twisting wing geometry using Fusion 360 and ANSYS Fluent.','Fabricated the 80cm wingspan prototype using Depron foam and BLDC motors.'],results:['Achieved a 22% improvement in the lift-to-drag ratio proven via CFD.','Successfully flight-tested to validate dynamic AoA adjustment.'],link:'',custom:false},
+  {id:'p4',num:'P-04',title:'Aerodynamic Optimisation: V-Tail & Winglet (EMB-500)',period:'Jul 2024 – Nov 2024',desc:'CFD + FEA study on Embraer Phenom 100. Yielded 8% drag reduction and 12% fuel efficiency gain.',tags:['ANSYS Fluent','SolidWorks','FEA'],kpis:['12% Fuel Efficiency','8% Drag Reduction','Mach 0.7 Simulation'],what:['Optimize the aerodynamic performance of the Embraer EMB-500 Phenom 100.','Reduce parasitic drag via V-tail and winglet configuration modifications.'],how:['Replaced the T-tail with a V-tail (35° dihedral) and custom winglets.','Executed transonic CFD simulations (Mach 0.7) in ANSYS Fluent (SST k-ω).','Conducted static structural and vibration FEA to validate operational load safety.'],results:['Yielded an 8% reduction in total drag across multiple simulated angles of attack.','Derived a 12% fuel efficiency gain through L/D ratio improvements.'],link:'',custom:false},
+  {id:'p5',num:'P-05',title:'Lighter-Than-Air (LTA) Surveillance System',period:'Jul 2024 – Nov 2024',desc:'Motorized RC blimp with 0.883 m³ LDPE envelope designed for persistent aerial surveillance.',tags:['LTA Systems','ESP32-CAM','920KV Motors'],kpis:['0.883 m³ Envelope','290g Required Thrust','773g Payload'],what:['Design and fabricate a motorized remote-controlled blimp.','Optimize for low-altitude atmospheric data collection and persistent aerial surveillance.'],how:['Developed a custom algorithm for a 6-petal aerodynamic envelope.','Constructed the 0.883 m³ envelope using heat-sealed LDPE.','Engineered a 773g propulsion payload with 920KV brushless motors and ESP32-CAM.'],results:['Successfully created a buoyant lift platform eliminating propulsion energy costs.','Sized propulsion system to deliver 290g of thrust based on Horner\'s drag formula.'],link:'',custom:false}
+];
+const DE=[
+  {company:'BG Elevators',role:'Mechanical Designer Intern',loc:'Haridwar, India',date:'Jun 2025 – Mar 2026',bullets:['Engineered detailed 2D & 3D models using AutoCAD and SolidWorks for elevator systems.','Generated precise technical drawings and engineering documentation.','Collaborated cross-functionally to optimise design efficiency.']},
+  {company:'TATA Advanced Systems Limited',role:'Operations Management Intern',loc:'Hyderabad, India',date:'Dec 2024 – Apr 2025',bullets:['Improved CNC machine OEE by 20% through production workflow analysis.','Designed digital production tracking tools and work-order monitoring system.','Applied Gemba observation and TPM principles for bottleneck analysis.','Supported Zero Defect and continuous improvement initiatives.']},
+  {company:'Shree Shyam Processor Pvt. Ltd.',role:'Production & Quality Control Intern',loc:'Nashik, India',date:'Dec 2023 – Feb 2024',bullets:['Executed precision component assembly, mechanical fitting, and end-of-line inspections.','Conducted QC testing and defect root-cause analysis, reducing rework rates.']},
+  {company:'AI Engineering Services Ltd (AIESL)',role:'Aircraft Maintenance Trainee',loc:'New Delhi, India',date:'Jun 2023 – Jul 2023',bullets:['Assisted in maintenance and inspection of Airbus A320 CFM56 engines (DGCA standards).','Contributed to a 15% reduction in hydraulic system diagnostic time.']},
+  {company:'Brahmastra Aerospace Systems',role:'Drone Technology Intern',loc:'Chennai, India',date:'Jan 2023 – Feb 2023',bullets:['Built and configured quadcopter UAV systems including frame assembly and flight controller calibration.','Improved telemetry data reliability by 25% through system tuning.','Conducted payload and wind performance tests to validate flight stability.']},
+  {company:'S.S. Technologies',role:'Orbital Simulation Trainee',loc:'Bangalore, India',date:'Aug 2022 – Sep 2022',bullets:['Simulated satellite orbital trajectories (GEO and polar orbits) using STK.','Performed satellite visibility and access analysis to support mission planning.']}
+];
+function gP(){try{const s=localStorage.getItem('aks_p');return s?JSON.parse(s):DP}catch{return DP}}
+function gB(){try{const s=localStorage.getItem('aks_b');return s?JSON.parse(s):[]}catch{return[]}}
+function sP(d){localStorage.setItem('aks_p',JSON.stringify(d))}
+function sB(d){localStorage.setItem('aks_b',JSON.stringify(d))}
+function renderProjects(){
+  const list=document.getElementById('projList');const projects=gP();list.innerHTML='';
+  projects.forEach(p=>{
+    const tagsH=(p.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('');
+    const div=document.createElement('div');div.className='proj-row';
+    div.innerHTML=`<div class="pnum">${p.num||''}</div><div><div class="proj-title">${p.title}</div><div class="proj-desc">${p.desc}</div><div class="tags">${tagsH}</div></div><div class="parr">→</div>`;
+    div.onclick=()=>openProjMod(p);list.appendChild(div);
+  });
+  if(adminLoggedIn)document.getElementById('addCard').style.display='block';
+}
+function openProjMod(p){
+  const kH=(p.kpis||[]).map(k=>`<span class="m-kpi">${k}</span>`).join('');
+  const wH=(p.what||[]).map(b=>`<li>${b}</li>`).join('');
+  const hH=(p.how||[]).map(b=>`<li>${b}</li>`).join('');
+  const rH=(p.results||[]).map(b=>`<li>${b}</li>`).join('');
+  const lH=p.link?`<div style="margin-top:2rem"><a href="${p.link}" target="_blank" class="btn btn-g" style="font-size:.62rem">View Link →</a></div>`:'';
+  document.getElementById('projModContent').innerHTML=`<div class="m-num">${p.num||''} · ${p.period||''}</div><div class="m-title">${p.title}</div><div class="m-kpis">${kH}</div><div class="m-sec"><div class="m-sec-t">Objective</div><ul class="m-list">${wH}</ul></div><div class="m-sec"><div class="m-sec-t">Method</div><ul class="m-list">${hH}</ul></div><div class="m-sec"><div class="m-sec-t">Results</div><ul class="m-list">${rH}</ul></div>${lH}`;
+  document.getElementById('projMod').classList.add('active');document.body.style.overflow='hidden';
+}
+function renderExperience(){
+  document.getElementById('expList').innerHTML=DE.map(e=>`<div class="exp-row"><div class="exp-date">${e.date}<span class="exp-loc">${e.loc}</span></div><div><div class="exp-co">${e.company}</div><div class="exp-role">${e.role}</div><ul class="exp-ul">${e.bullets.map(b=>`<li>${b}</li>`).join('')}</ul></div></div>`).join('');
+}
+function renderBlog(){
+  const c=document.getElementById('blogList');const blogs=gB();
+  if(!blogs.length){c.innerHTML='<div class="blog-empty">No posts yet — write your first post via the Admin panel.</div>';return;}
+  const list=document.createElement('div');list.className='';
+  blogs.forEach(b=>{const div=document.createElement('div');div.className='blog-row';div.innerHTML=`<div class="blog-date">${b.date}</div><div><div class="blog-title">${b.title}</div><div class="blog-exc">${b.excerpt}</div></div><div class="barr">→</div>`;div.onclick=()=>openBlogMod(b);list.appendChild(div);});
+  c.innerHTML='';c.appendChild(list);
+}
+function openBlogMod(b){
+  const p=b.content.split(/\n\n+/).map(t=>`<p>${t.trim()}</p>`).join('');
+  document.getElementById('blogModContent').innerHTML=`<div class="m-num">${b.date}</div><div class="m-title">${b.title}</div><div class="b-reader">${p}</div>`;
+  document.getElementById('blogMod').classList.add('active');document.body.style.overflow='hidden';
+}
+function closeMod(id,e){if(e.target===document.getElementById(id)){document.getElementById(id).classList.remove('active');document.body.style.overflow='';}}
+function closeModBtn(id){document.getElementById(id).classList.remove('active');document.body.style.overflow='';}
+let adminLoggedIn=false;
+function openAdmin(){document.getElementById('adminOv').classList.add('active');if(adminLoggedIn){document.getElementById('aLogin').style.display='none';document.getElementById('aContent').style.display='block';refreshAdmin();}}
+function closeAdmin(){document.getElementById('adminOv').classList.remove('active');}
+function checkPass(){
+  if(document.getElementById('aPass').value===PASS){
+    adminLoggedIn=true;document.getElementById('loginErr').style.display='none';
+    document.getElementById('aLogin').style.display='none';document.getElementById('aContent').style.display='block';
+    document.getElementById('aPass').value='';document.getElementById('addCard').style.display='block';refreshAdmin();
+  }else{document.getElementById('loginErr').style.display='block';}
+}
+function switchTab(tab,btn){document.querySelectorAll('.a-tab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');document.getElementById('tab-blog').style.display=tab==='blog'?'block':'none';document.getElementById('tab-proj').style.display=tab==='proj'?'block':'none';}
+function addBlog(){
+  const title=document.getElementById('bTitle').value.trim();const content=document.getElementById('bContent').value.trim();const excerpt=document.getElementById('bExcerpt').value.trim();
+  if(!title||!content){alert('Title and content required.');return;}
+  const blogs=gB();const date=new Date().toLocaleDateString('en-IN',{year:'numeric',month:'long',day:'numeric'});
+  blogs.unshift({id:'b'+Date.now(),title,excerpt:excerpt||content.substring(0,130)+'…',content,date});
+  sB(blogs);['bTitle','bExcerpt','bContent'].forEach(id=>document.getElementById(id).value='');renderBlog();refreshAdmin();alert('Post published!');
+}
+function addProject(){
+  const title=document.getElementById('pTitle').value.trim();if(!title){alert('Title required.');return;}
+  const period=document.getElementById('pPeriod').value.trim();const desc=document.getElementById('pDesc').value.trim();
+  const what=document.getElementById('pWhat').value.trim();const how=document.getElementById('pHow').value.trim();
+  const results=document.getElementById('pResults').value.trim();const tags=document.getElementById('pTags').value.trim();
+  const kpis=document.getElementById('pKPIs').value.trim();const link=document.getElementById('pLink').value.trim();
+  const projects=gP();
+  projects.push({id:'cp'+Date.now(),num:`P-0${projects.length+1}`,title,period,desc,
+    what:what?what.split('|').map(s=>s.trim()):[],how:how?how.split('|').map(s=>s.trim()):[],
+    results:results?results.split('|').map(s=>s.trim()):[],tags:tags?tags.split(',').map(s=>s.trim()):[],
+    kpis:kpis?kpis.split(',').map(s=>s.trim()):[],link,custom:true});
+  sP(projects);['pTitle','pPeriod','pDesc','pWhat','pHow','pResults','pTags','pKPIs','pLink'].forEach(id=>document.getElementById(id).value='');
+  renderProjects();refreshAdmin();alert('Project added!');
+}
+function refreshAdmin(){
+  const blogs=gB();const projects=gP();
+  document.getElementById('aBlogList').innerHTML=!blogs.length?'<p style="font-family:var(--ff-m);font-size:.62rem;color:var(--dim);padding:.75rem 0">No posts yet.</p>':blogs.map(b=>`<div class="a-item"><span class="a-item-t">${b.title}</span><button class="a-del" onclick="delBlog('${b.id}')">Delete</button></div>`).join('');
+  document.getElementById('aProjList').innerHTML=projects.map(p=>`<div class="a-item"><span class="a-item-t">${p.num} — ${p.title}</span>${p.custom?`<button class="a-del" onclick="delProject('${p.id}')">Delete</button>`:''}</div>`).join('');
+}
+function delBlog(id){if(!confirm('Delete this post?'))return;sB(gB().filter(b=>b.id!==id));renderBlog();refreshAdmin();}
+function delProject(id){if(!confirm('Delete this project?'))return;sP(gP().filter(p=>p.id!==id));renderProjects();refreshAdmin();}
+window.addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>40));
+function toggleMenu(){document.getElementById('navLinks').classList.toggle('open');}
+const io=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible')});},{threshold:.1});
+document.addEventListener('DOMContentLoaded',()=>{
+  renderProjects();renderExperience();renderBlog();
+  setTimeout(()=>document.querySelectorAll('.reveal').forEach(el=>io.observe(el)),150);
+});
+</script>
+</body>
+</html>
